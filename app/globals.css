@@ -1294,7 +1294,7 @@ button {
   transform: translateY(16px) scale(0.97);
 }
 
-[data-animate].is-visible {
+[data-animate][data-visible] {
   opacity: 1;
   transform: none;
 }
@@ -1318,7 +1318,8 @@ button {
   }
 
   [data-animate],
-  [data-animate="scale"] {
+  [data-animate="scale"],
+  [data-animate][data-visible] {
     opacity: 1;
     transform: none;
     transition: none;

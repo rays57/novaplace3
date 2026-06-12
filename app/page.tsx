@@ -235,7 +235,7 @@ export default function Home() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            (entry.target as HTMLElement).setAttribute("data-visible", "true");
             observer.unobserve(entry.target);
           }
         });
