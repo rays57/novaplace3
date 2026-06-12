@@ -839,14 +839,6 @@ export default function Home() {
 
             <div className="footer-right">
               <div className="footer-link-group">
-                <p className="footer-link-heading">Offre</p>
-                {["Offre", "Méthode", "Cas d'usage", "Bénéfices"].map((link) => (
-                  <a key={link} href="#" className="footer-link">
-                    {link}
-                  </a>
-                ))}
-              </div>
-              <div className="footer-link-group">
                 <p className="footer-link-heading">Pages</p>
                 {navLinks.map((link) => (
                   <a key={link.label} href={link.href} className="footer-link">
@@ -866,11 +858,11 @@ export default function Home() {
 
         <div className="footer-bottom">
           <div className="footer-bottom-inner">
-            <span className="footer-credit">Logo by flaticon</span>
+            <span className="footer-credit"></span>
             <span className="footer-credit">
-              Visioned and Crafted by NovaPlace
+              Designé et développé avec ❤️ à Metz
             </span>
-            <span className="footer-credit">© All rights reserved</span>
+            <span className="footer-credit">2026© NovaPlace. Tous droits réservés</span>
           </div>
         </div>
       </footer>
