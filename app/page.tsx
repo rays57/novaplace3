@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 // ─── Data ──────────────────────────────────────────────────
 
@@ -228,6 +228,89 @@ function CheckIcon() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+function HeroCanvas() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    type Star = {
+      xr: number; yr: number; r: number;
+      base: number; phase: number; speed: number;
+    };
+
+    let stars: Star[] = [];
+    let raf = 0;
+    let t = 0;
+
+    const init = () => {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      if (!stars.length) {
+        stars = Array.from({ length: 200 }, () => ({
+          xr: Math.random(),
+          yr: Math.random(),
+          r: Math.random() * 1.2 + 0.3,
+          base: Math.random() * 0.45 + 0.05,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.015 + 0.004,
+        }));
+      }
+    };
+
+    const draw = () => {
+      const { width: w, height: h } = canvas;
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        const alpha = prefersReduced
+          ? s.base
+          : Math.max(0, s.base + Math.sin(t * s.speed + s.phase) * 0.25);
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.xr * w, s.yr * h, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      t++;
+      if (!prefersReduced) raf = requestAnimationFrame(draw);
+    };
+
+    init();
+    draw();
+
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      init();
+      draw();
+    });
+    ro.observe(canvas);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={ref}
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+      }}
+    />
   );
 }
 
@@ -471,18 +554,11 @@ export default function Home() {
 
       {/* ── Hero ────────────────────────────────────────── */}
       <section className="hero-section">
-        <div className="hero-bg">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://api.builder.io/api/v1/image/assets/TEMP/23927024614f889b8f62d6d2486d59c7a6143207?width=3840"
-            alt=""
-            className="hero-particles"
-          />
-        </div>
-        <div className="hero-orb-left" />
-        <div className="hero-orb-right-wrapper">
-          <div className="hero-orb-big" />
-          <div className="hero-orb-small" />
+        <HeroCanvas />
+        <div className="hero-orb-center">
+          <div className="hero-orb-center-big" />
+          <div className="hero-orb-center-small" />
+          <div className="hero-orb-center-void" />
         </div>
 
         <div className="hero-content">
