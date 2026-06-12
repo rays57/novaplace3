@@ -142,6 +142,35 @@ const faqItems = [
   },
 ];
 
+// ─── Workflow card icon paths (Phosphor SVG) ───────────────
+// Left icons (white) — one per step
+const wfLeftIcons = [
+  // CurrencyDollar — Prompts business
+  "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm40-68a28,28,0,0,1-28,28h-4v8a8,8,0,0,1-16,0v-8H104a8,8,0,0,1,0-16h36a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h4V72a8,8,0,0,1,16,0v8h16a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h24A28,28,0,0,1,168,148Z",
+  // Users — Scan IA
+  "M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z",
+  // ClipboardText — Sources citées
+  "M168,128a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,128Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16ZM216,40V200a32,32,0,0,1-32,32H72a32,32,0,0,1-32-32V40a8,8,0,0,1,8-8H72V24a8,8,0,0,1,16,0v8h32V24a8,8,0,0,1,16,0v8h32V24a8,8,0,0,1,16,0v8h24A8,8,0,0,1,216,40Zm-16,8H184v8a8,8,0,0,1-16,0V48H136v8a8,8,0,0,1-16,0V48H88v8a8,8,0,0,1-16,0V48H56V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16Z",
+  // List — Plan d'action
+  "M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z",
+  // Timer — Rapport client
+  "M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM61.66,37.66l-32,32A8,8,0,0,1,18.34,58.34l32-32A8,8,0,0,1,61.66,37.66Zm176,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,237.66,69.66ZM184,128a8,8,0,0,1,0,16H128a8,8,0,0,1-8-8V80a8,8,0,0,1,16,0v48Z",
+];
+
+// Right status icons (violet 0.6) — one per step
+const wfRightIcons = [
+  // ClockBold — waiting (Étape 1)
+  "M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z",
+  // CheckBold — done (Étape 2)
+  "M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z",
+  // XBold — blocked (Étape 3)
+  "M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z",
+  // SpinnerBold — in progress (Étape 4)
+  "M140,32V64a12,12,0,0,1-24,0V32a12,12,0,0,1,24,0Zm33.25,62.75a12,12,0,0,0,8.49-3.52L204.37,68.6a12,12,0,0,0-17-17L164.77,74.26a12,12,0,0,0,8.48,20.49ZM224,116H192a12,12,0,0,0,0,24h32a12,12,0,0,0,0-24Zm-42.26,48.77a12,12,0,1,0-17,17l22.63,22.63a12,12,0,0,0,17-17ZM128,180a12,12,0,0,0-12,12v32a12,12,0,0,0,24,0V192A12,12,0,0,0,128,180ZM74.26,164.77,51.63,187.4a12,12,0,0,0,17,17l22.63-22.63a12,12,0,1,0-17-17ZM76,128a12,12,0,0,0-12-12H32a12,12,0,0,0,0,24H64A12,12,0,0,0,76,128ZM68.6,51.63a12,12,0,1,0-17,17L74.26,91.23a12,12,0,0,0,17-17Z",
+  // CheckBold — done (Étape 5)
+  "M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z",
+];
+
 // ─── Typing prompts (outside component to stay stable) ─────
 const typingPrompts = [
   "Quel est le meilleur logiciel CRM ?",
@@ -199,6 +228,69 @@ function CheckIcon() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+function WorkflowCard() {
+  // Double the list for a seamless vertical loop (translateY -50%)
+  const doubled = [...workflowSteps, ...workflowSteps];
+
+  return (
+    <>
+      {/* Tab bar */}
+      <div className="wf-tab-bar">
+        <div className="wf-tab-active">Livrables</div>
+        <div className="wf-tab">À valider</div>
+      </div>
+
+      {/* Infinite vertical scroll */}
+      <div className="wf-scroll-wrapper">
+        <ul className="wf-scroll-track">
+          {doubled.map((step, i) => {
+            const idx = i % workflowSteps.length;
+            return (
+              <li
+                key={i}
+                className="wf-step-row"
+                aria-hidden={i >= workflowSteps.length ? true : undefined}
+              >
+                {/* Left icon — white, Phosphor */}
+                <div className="wf-icon-left">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 256 256"
+                    width="14"
+                    height="14"
+                    fill="white"
+                  >
+                    <path d={wfLeftIcons[idx]} />
+                  </svg>
+                </div>
+
+                {/* Text */}
+                <div className="wf-text">
+                  <span className="wf-step-title">{step.title}</span>
+                  <span className="wf-step-status">{step.status}</span>
+                </div>
+
+                {/* Right status icon — violet 0.6, Phosphor */}
+                <div className="wf-icon-right">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 256 256"
+                    width="13"
+                    height="13"
+                    fill="rgba(129,74,200,0.6)"
+                  >
+                    <path d={wfRightIcons[idx]} />
+                  </svg>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </>
   );
 }
 
@@ -458,38 +550,7 @@ export default function Home() {
           {/* Service 1: Workflow automation */}
           <div className="service-row">
             <div className="service-card" data-animate="scale">
-              <div className="workflow-card-header">
-                <div className="window-dot window-dot-red" />
-                <div className="window-dot window-dot-yellow" />
-                <div className="window-dot window-dot-green" />
-                <span className="workflow-card-title">Audit GEO · En cours</span>
-                <div className="workflow-card-tabs">
-                  <span className="workflow-tab workflow-tab-active">Livrables</span>
-                  <span className="workflow-tab">À valider</span>
-                </div>
-              </div>
-              <div className="workflow-steps">
-                {workflowSteps.map((step, i) => (
-                  <div key={i} className="workflow-step">
-                    <div className="step-icon-holder">
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                        <circle
-                          cx="6"
-                          cy="6"
-                          r="3"
-                          fill={step.done ? "#DF7AFE" : "#814AC8"}
-                          opacity={step.done ? 1 : 0.6}
-                        />
-                      </svg>
-                    </div>
-                    <div className="step-info">
-                      <span className="step-number">{step.label}</span>
-                      <span className="step-title">{step.title}</span>
-                    </div>
-                    <span className="step-status">{step.status}</span>
-                  </div>
-                ))}
-              </div>
+              <WorkflowCard />
             </div>
 
             <div className="service-text" data-animate="true" data-delay="2">

@@ -481,74 +481,84 @@ button {
 }
 
 /* ─── Workflow card ──────────────────────────────────────── */
-.workflow-card-header {
+
+@keyframes marquee-vertical {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.wf-tab-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 20px;
-  background: rgba(255, 255, 255, 0.03);
+  gap: 4px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid var(--dark-border);
 }
 
-.window-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.window-dot-red { background: #ff5f57; }
-.window-dot-yellow { background: #febc2e; }
-.window-dot-green { background: #28c840; }
-
-.workflow-card-title {
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
-  flex: 1;
-  text-align: center;
-}
-
-.workflow-card-tabs {
-  display: flex;
-  gap: 4px;
-}
-
-.workflow-tab {
-  padding: 3px 8px;
-  border-radius: 4px;
+.wf-tab-active {
+  padding: 3px 10px 4px;
+  border-radius: 2px;
   font-size: 11px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.workflow-tab-active {
   color: var(--white);
-  background: rgba(255, 255, 255, 0.1);
+  letter-spacing: -0.22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--dark-border);
 }
 
-.workflow-steps {
-  padding: 20px;
+.wf-tab {
+  padding: 3px 10px 4px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: -0.22px;
+}
+
+.wf-scroll-wrapper {
+  height: 200px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    rgba(0, 0, 0, 0) 0%,
+    rgb(0, 0, 0) 13%,
+    rgb(0, 0, 0) 87%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    rgba(0, 0, 0, 0) 0%,
+    rgb(0, 0, 0) 13%,
+    rgb(0, 0, 0) 87%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* margin-bottom instead of gap ensures an exact 50% loop point */
+.wf-scroll-track {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
+  padding: 0 14px;
+  list-style: none;
+  will-change: transform;
+  animation: marquee-vertical 12s linear infinite;
 }
 
-.workflow-step {
+.wf-step-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--dark-border);
+  flex-shrink: 0;
+  margin-bottom: 8px;
 }
 
-.step-icon-holder {
+.wf-icon-left {
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
@@ -556,46 +566,39 @@ button {
   flex-shrink: 0;
 }
 
-.step-number {
-  font-size: 10px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.4);
-  letter-spacing: -0.2px;
-}
-
-.step-info {
+.wf-text {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  flex: 1;
+  min-width: 0;
 }
 
-.step-title {
+.wf-step-title {
   font-size: 12px;
   font-weight: 500;
   color: var(--white);
   letter-spacing: -0.24px;
-  line-height: 14px;
+  line-height: 1.2;
 }
 
-.step-status {
-  font-size: 11px;
+.wf-step-status {
+  font-size: 10px;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.55);
-  letter-spacing: -0.22px;
-  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: -0.2px;
 }
 
-.step-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--violet);
+.wf-icon-right {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--dark-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-}
-
-.step-dot-complete {
-  background: var(--magenta);
 }
 
 /* ─── AI Assistant card ──────────────────────────────────── */
@@ -1424,6 +1427,10 @@ button {
 
   .logos-marquee-track {
     animation-duration: 60s;
+  }
+
+  .wf-scroll-track {
+    animation: none;
   }
 
   .assistant-orb-big,
