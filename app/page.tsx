@@ -1,18 +1,25 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import perplexityLogo from "./src/HgFwnOUJBAK6x0jKe9oz0MjdDUM.png";
+import chatgptLogo from "./src/47iu3ozgmJH63ooUNJHtjquckjA.webp";
+import claudeLogo from "./src/we13l0p6Gnz7eWQjoMUYutTARA8.avif";
+import geminiLogo from "./src/jnEYs0DWuDtscyeQfjUvd2gLfU.avif";
 
 // ─── Data ──────────────────────────────────────────────────
 
-const navLinks = ["Accueil", "Approche", "Ressources", "Contact"];
+const navLinks = [
+  { label: "Accueil",    href: "#accueil"    },
+  { label: "Approche",   href: "#approche"   },
+  { label: "Ressources", href: "#ressources" },
+  { label: "Contact",    href: "#contact"    },
+];
 
 const llmLogos = [
-  "ChatGPT",
-  "Perplexity",
-  "Gemini",
-  "Google AI Mode",
-  "Claude",
-  "Mistral",
+  { src: perplexityLogo.src, alt: "Perplexity" },
+  { src: chatgptLogo.src,    alt: "ChatGPT"    },
+  { src: claudeLogo.src,     alt: "Claude"     },
+  { src: geminiLogo.src,     alt: "Gemini"     },
 ];
 
 const workflowSteps = [
@@ -25,38 +32,34 @@ const workflowSteps = [
 
 const benefits = [
   {
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <rect x="1" y="1" width="7" height="7" rx="1.5" stroke="white" strokeWidth="1.5" />
-        <rect x="10" y="1" width="7" height="7" rx="1.5" stroke="white" strokeWidth="1.5" />
-        <rect x="1" y="10" width="7" height="7" rx="1.5" stroke="white" strokeWidth="1.5" />
-        <rect x="10" y="10" width="7" height="7" rx="1.5" stroke="white" strokeWidth="1.5" />
-      </svg>
-    ),
+    icon: "M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z",
+    title: "Offre vendable rapidement",
+    description: "Des livrables clairs pour présenter le GEO à vos clients et ouvrir une nouvelle ligne de revenus.",
+  },
+  {
+    icon: "M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l40-40,15.08-15.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41Zm-41.87,41.86L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm-25.72,34.8a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z",
+    title: "Réponse crédible aux clients",
+    description: "Quand vos clients demandent comment apparaître dans ChatGPT, vous avez une méthodologie structurée à proposer.",
+  },
+  {
+    icon: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z",
+    title: "Delivery en marque blanche",
+    description: "Vous gardez la relation client. Nous produisons les audits et recommandations sous votre marque.",
+  },
+  {
+    icon: "M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm16,160h-8v8a8,8,0,0,1-16,0v-8h-8a32,32,0,0,1-32-32,8,8,0,0,1,16,0,16,16,0,0,0,16,16h32a16,16,0,0,0,0-32H116a32,32,0,0,1,0-64h4V64a8,8,0,0,1,16,0v8h4a32,32,0,0,1,32,32,8,8,0,0,1-16,0,16,16,0,0,0-16-16H116a16,16,0,0,0,0,32h28a32,32,0,0,1,0,64Z",
+    title: "Pas de recrutement",
+    description: "Lancez une offre GEO sans recruter un spécialiste, former une équipe ou construire vos propres livrables.",
+  },
+  {
+    icon: "M120,161.94v65.34a4,4,0,0,1-4.46,4,104.28,104.28,0,0,1-84-64.5,4,4,0,0,1,2.69-5.34L97.32,144.5a4,4,0,0,1,4.35,1.66,32.25,32.25,0,0,0,15.59,12A4,4,0,0,1,120,161.94ZM128.06,24A8,8,0,0,0,120,32V88a7.94,7.94,0,0,0,7.87,8,32,32,0,0,1,10.86,62.15,4,4,0,0,0-2.73,3.79v65.34a4,4,0,0,0,4.45,4A104,104,0,0,0,128.06,24Zm-32,101.49a32,32,0,0,1,4.15-13.42l0-.07a8,8,0,0,0-.57-8.87A8.36,8.36,0,0,0,97.18,101L48.85,73.06A8,8,0,0,0,37.92,76,104.12,104.12,0,0,0,25,142.68,4,4,0,0,0,30,146L93.22,129A3.94,3.94,0,0,0,96.1,125.49Z",
+    title: "Analyse orientée sources",
+    description: "Les recommandations reposent sur les prompts, concurrents et sources réellement visibles dans les réponses IA.",
+  },
+  {
+    icon: "M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1,0-16h8V136a8,8,0,0,1,8-8H72a8,8,0,0,1,8,8v64H96V88a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8V200h16V40a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8V200h8A8,8,0,0,1,232,208Z",
     title: "Offre réplicable",
-    description:
-      "Une méthode standardisable pour proposer le GEO à plusieurs clients SEO, SaaS, e-commerce ou B2B.",
-  },
-  {
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <circle cx="9" cy="9" r="7.5" stroke="white" strokeWidth="1.5" />
-        <path d="M6 9l2.5 2.5L12 6" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-    title: "Marque blanche",
-    description:
-      "Tous les livrables sont fournis sous votre marque, prêts à présenter directement à vos clients.",
-  },
-  {
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <path d="M9 2L10.5 7H16L11.5 10L13 15L9 12L5 15L6.5 10L2 7H7.5L9 2Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-    ),
-    title: "Recommandations actionnables",
-    description:
-      "Les recommandations reposent sur les prompts, concurrents et sources réellement visibles dans les réponses IA.",
+    description: "Une méthode standardisable pour proposer le GEO à plusieurs clients SEO, SaaS, e-commerce ou B2B.",
   },
 ];
 
@@ -538,13 +541,13 @@ export default function Home() {
           </div>
           <div className="nav-links">
             {navLinks.map((link) => (
-              <a key={link} href="#" className="nav-link">
-                {link}
+              <a key={link.label} href={link.href} className="nav-link">
+                {link.label}
               </a>
             ))}
           </div>
           <div className="nav-cta">
-            <a href="#" className="btn-primary btn-sm">
+            <a href="https://calendly.com/rayhan-novaplace/30min" target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm">
               Discuter d&apos;un partenariat
               <ArrowIcon />
             </a>
@@ -553,7 +556,7 @@ export default function Home() {
       </nav>
 
       {/* ── Hero ────────────────────────────────────────── */}
-      <section className="hero-section">
+      <section className="hero-section" id="accueil">
         <HeroCanvas />
         <div className="hero-orb-center">
           <div className="hero-orb-center-big" />
@@ -579,7 +582,7 @@ export default function Home() {
           </p>
 
           <div className="hero-cta">
-            <a href="#" className="btn-primary">
+            <a href="https://calendly.com/rayhan-novaplace/30min" target="_blank" rel="noopener noreferrer" className="btn-primary">
               Discuter d&apos;un partenariat
               <ArrowIcon />
             </a>
@@ -598,8 +601,13 @@ export default function Home() {
         <div className="logos-marquee-wrapper" data-animate="true" data-delay="1">
           <div className="logos-marquee-track">
             {duplicatedLogos.map((logo, i) => (
-              <span key={i} className="logos-item">
-                {logo}
+              <span
+                key={i}
+                className="logos-item"
+                aria-hidden={i >= llmLogos.length ? "true" : undefined}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={logo.src} alt={logo.alt} className="logos-logo" />
               </span>
             ))}
           </div>
@@ -607,7 +615,7 @@ export default function Home() {
       </section>
 
       {/* ── Services ────────────────────────────────────── */}
-      <section className="services-section">
+      <section className="services-section" id="approche">
         <div className="section-header" data-animate="true">
           <span className="section-badge">Notre offre</span>
           <h2 className="section-heading">
@@ -674,15 +682,29 @@ export default function Home() {
 
       {/* ── Benefits ────────────────────────────────────── */}
       <section className="benefits-section">
+        <div className="section-header" data-animate="true">
+          <span className="section-badge">Bénéfices agences</span>
+          <h2 className="section-heading">
+            Ajoutez une offre GEO crédible
+            <br />à votre catalogue
+          </h2>
+          <p className="section-description">
+            NovaPlace vous aide à capter la demande autour de l&apos;AI Search sans immobiliser vos équipes pendant des semaines.
+          </p>
+        </div>
         <div className="benefits-grid">
           {benefits.map((benefit, i) => (
             <div
               key={i}
               className="benefit-card"
-              data-animate="true"
-              data-delay={i > 0 ? String(i) : undefined}
+              data-animate="scale"
+              data-delay={i > 0 ? String(Math.min(i, 5)) : undefined}
             >
-              <div className="benefit-icon">{benefit.icon}</div>
+              <div className="benefit-icon">
+                <svg viewBox="0 0 256 256" width="18" height="18" fill="white">
+                  <path d={benefit.icon} />
+                </svg>
+              </div>
               <h3 className="benefit-title">{benefit.title}</h3>
               <p className="benefit-description">{benefit.description}</p>
             </div>
@@ -720,7 +742,9 @@ export default function Home() {
                 </div>
                 <p className="plan-description">{plan.description}</p>
                 <a
-                  href="#"
+                  href="https://calendly.com/rayhan-novaplace/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`btn-full ${plan.highlighted ? "btn-primary" : "btn-ghost"}`}
                 >
                   Discuter d&apos;un partenariat
@@ -743,7 +767,7 @@ export default function Home() {
       </section>
 
       {/* ── FAQ ─────────────────────────────────────────── */}
-      <section className="faq-section">
+      <section className="faq-section" id="ressources">
         <div className="section-header" data-animate="true">
           <span className="section-badge">FAQ</span>
           <h2 className="section-heading">Questions fréquentes</h2>
@@ -787,7 +811,7 @@ export default function Home() {
             Proposez à vos clients une prestation de visibilité IA claire,
             actionnable et livrable sous votre marque.
           </p>
-          <a href="#" className="btn-primary">
+          <a href="https://calendly.com/rayhan-novaplace/30min" target="_blank" rel="noopener noreferrer" className="btn-primary">
             Discuter d&apos;un partenariat
             <ArrowIcon />
           </a>
@@ -795,7 +819,7 @@ export default function Home() {
       </section>
 
       {/* ── Footer ──────────────────────────────────────── */}
-      <footer className="footer">
+      <footer className="footer" id="contact">
         <div className="footer-main">
           <div className="footer-container">
             <div className="footer-left">
@@ -824,15 +848,15 @@ export default function Home() {
               </div>
               <div className="footer-link-group">
                 <p className="footer-link-heading">Pages</p>
-                {["Accueil", "Approche", "Ressources", "Contact"].map((link) => (
-                  <a key={link} href="#" className="footer-link">
-                    {link}
+                {navLinks.map((link) => (
+                  <a key={link.label} href={link.href} className="footer-link">
+                    {link.label}
                   </a>
                 ))}
               </div>
               <div className="footer-link-group">
                 <p className="footer-link-heading">Réseaux</p>
-                <a href="#" className="footer-link">
+                <a href="https://www.linkedin.com/in/rayhan-fenghour-608678212/" target="_blank" rel="noopener noreferrer" className="footer-link">
                   Linkedin
                 </a>
               </div>
