@@ -142,6 +142,14 @@ const faqItems = [
   },
 ];
 
+// ─── Typing prompts (outside component to stay stable) ─────
+const typingPrompts = [
+  "Quel est le meilleur logiciel CRM ?",
+  "Quelle agence SEO recommandes-tu ?",
+  "Meilleur outil d'automatisation marketing ?",
+  "Comment améliorer ma visibilité dans l'IA ?",
+];
+
 // ─── Icons ─────────────────────────────────────────────────
 
 function ArrowIcon() {
@@ -191,6 +199,103 @@ function CheckIcon() {
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+function AssistantCard() {
+  const [displayText, setDisplayText] = useState("");
+  const [promptIndex, setPromptIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = typingPrompts[promptIndex];
+    let t: ReturnType<typeof setTimeout>;
+
+    if (!isDeleting) {
+      if (displayText.length < current.length) {
+        t = setTimeout(
+          () => setDisplayText(current.slice(0, displayText.length + 1)),
+          55,
+        );
+      } else {
+        t = setTimeout(() => setIsDeleting(true), 1800);
+      }
+    } else {
+      if (displayText.length > 0) {
+        t = setTimeout(
+          () => setDisplayText(current.slice(0, displayText.length - 1)),
+          30,
+        );
+      } else {
+        setIsDeleting(false);
+        setPromptIndex((i) => (i + 1) % typingPrompts.length);
+      }
+    }
+
+    return () => clearTimeout(t);
+  }, [displayText, isDeleting, promptIndex]);
+
+  return (
+    <div className="assistant-card-inner">
+      {/* Orbe animé */}
+      <div className="assistant-orb">
+        <div className="assistant-orb-big" />
+        <div className="assistant-orb-small" />
+      </div>
+
+      {/* Titre + description */}
+      <div className="assistant-title-area">
+        <p className="assistant-prompt-title">Quel prompt analyser&nbsp;?</p>
+        <p className="assistant-prompt-hint">
+          Entrez une requête business pour analyser la visibilité IA
+          d&apos;une marque.
+        </p>
+      </div>
+
+      {/* Zone de texte */}
+      <div className="assistant-text-area">
+        {/* Box haute : saisie + bouton envoi + ajouter doc */}
+        <div className="assistant-top-box">
+          <div className="assistant-input-row">
+            <div className="assistant-typing-field">
+              <span>{displayText}</span>
+              <span className="assistant-cursor">|</span>
+            </div>
+            <button className="assistant-send-btn" aria-label="Envoyer">
+              {/* Phosphor: PaperPlaneRight */}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="13" height="13" fill="var(--violet)">
+                <path d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"/>
+              </svg>
+            </button>
+          </div>
+          <div className="assistant-add-doc">
+            {/* Phosphor: Plus */}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="11" height="11" fill="var(--violet)">
+              <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/>
+            </svg>
+            <span>Ajouter documents</span>
+          </div>
+        </div>
+
+        {/* Box basse : options */}
+        <div className="assistant-bottom-box">
+          <div className="assistant-option-btn">
+            {/* Phosphor: ChartLine */}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="12" height="12" fill="var(--violet)">
+              <path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"/>
+            </svg>
+            <span>Analyser</span>
+          </div>
+          <div className="assistant-option-btn">
+            {/* Phosphor: Image */}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="12" height="12" fill="var(--violet)">
+              <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/>
+            </svg>
+            <span>Générer Image</span>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -407,30 +512,7 @@ export default function Home() {
           {/* Service 2: AI Assistant */}
           <div className="service-row service-row-reverse">
             <div className="service-card" data-animate="scale" data-delay="2">
-              <div className="assistant-card-inner">
-                <div className="assistant-orb">
-                  <div className="assistant-orb-big" />
-                  <div className="assistant-orb-small" />
-                </div>
-                <div className="assistant-prompt-area">
-                  <p className="assistant-prompt-title">
-                    Quel prompt analyser&nbsp;?
-                  </p>
-                  <p className="assistant-prompt-hint">
-                    Entrez une requête business pour analyser la visibilité IA
-                    d&apos;une marque.
-                  </p>
-                  <div className="assistant-input-field">
-                    Quel est le meilleur...
-                  </div>
-                  <div className="assistant-chips">
-                    <span className="assistant-chip">Ajouter documents</span>
-                    <span className="assistant-chip">Analyze</span>
-                    <span className="assistant-chip">Generate Image</span>
-                    <span className="assistant-chip">Research</span>
-                  </div>
-                </div>
-              </div>
+              <AssistantCard />
             </div>
 
             <div className="service-text" data-animate="true">

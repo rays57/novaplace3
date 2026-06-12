@@ -599,87 +599,175 @@ button {
 }
 
 /* ─── AI Assistant card ──────────────────────────────────── */
+
+@keyframes orb-spin {
+  from { transform: rotate(19deg); }
+  to   { transform: rotate(379deg); }
+}
+
+@keyframes orb-spin-reverse {
+  from { transform: translate(-50%, -50%) rotate(-19deg); }
+  to   { transform: translate(-50%, -50%) rotate(-379deg); }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
 .assistant-card-inner {
   padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .assistant-orb {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: 72px;
+  height: 72px;
   margin: 0 auto;
-  filter: blur(0.5px);
+  filter: blur(1px);
 }
 
 .assistant-orb-big {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(141deg, var(--magenta) 13%, rgba(223, 122, 254, 0) 35%, rgba(223, 122, 254, 0) 64%, var(--violet) 88%);
+  background: linear-gradient(141deg, var(--magenta) 13%, rgba(201, 110, 240, 0) 35%, rgba(164, 92, 219, 0) 64%, var(--violet) 88%);
+  animation: orb-spin 9s linear infinite;
 }
 
 .assistant-orb-small {
   position: absolute;
-  inset: 8px;
+  top: 50%;
+  left: 50%;
+  width: 72%;
+  height: 72%;
   border-radius: 50%;
-  background: linear-gradient(229deg, var(--magenta) 13%, rgba(223, 122, 254, 0) 35%, rgba(223, 122, 254, 0) 64%, var(--violet) 88%);
-  transform: rotate(-115deg);
+  background: linear-gradient(229deg, var(--magenta) 13%, rgba(201, 110, 240, 0) 35%, rgba(164, 92, 219, 0) 64%, var(--violet) 88%);
+  animation: orb-spin-reverse 9s linear infinite;
 }
 
-.assistant-prompt-area {
+.assistant-title-area {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
+  text-align: center;
 }
 
 .assistant-prompt-title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--white);
-  letter-spacing: -0.32px;
-  line-height: 22.4px;
-  text-align: center;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
 }
 
 .assistant-prompt-hint {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.5);
-  letter-spacing: -0.26px;
-  line-height: 18px;
-  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: -0.24px;
+  line-height: 1.5;
 }
 
-.assistant-input-field {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 13px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.4);
-  letter-spacing: -0.26px;
-  line-height: 18px;
-}
-
-.assistant-chips {
+/* ── Text area ── */
+.assistant-text-area {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.assistant-chip {
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.assistant-top-box {
+  border: 1px solid var(--dark-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.assistant-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 10px 12px;
+}
+
+.assistant-typing-field {
+  flex: 1;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
-  letter-spacing: -0.24px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.1;
+  min-height: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.assistant-cursor {
+  display: inline-block;
+  margin-left: 1px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+  animation: blink-cursor 1s step-end infinite;
+}
+
+.assistant-send-btn {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--dark-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.assistant-send-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.assistant-add-doc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--dark-border);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: -0.22px;
+}
+
+.assistant-bottom-box {
+  display: flex;
+  gap: 8px;
+}
+
+.assistant-option-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--dark-border);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: -0.22px;
+  cursor: default;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.assistant-option-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(129, 74, 200, 0.35);
 }
 
 /* ─── Service text column ────────────────────────────────── */
@@ -1336,5 +1424,15 @@ button {
 
   .logos-marquee-track {
     animation-duration: 60s;
+  }
+
+  .assistant-orb-big,
+  .assistant-orb-small {
+    animation: none;
+  }
+
+  .assistant-cursor {
+    animation: none;
+    opacity: 1;
   }
 }
